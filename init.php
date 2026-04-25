@@ -11,7 +11,8 @@
  * Depends: curl
  *
  * @author: Sergey Dryabzhinsky <sergey.dryabzhinsky@gmail.com>
- * @version: 1.4.1
+ * Bugfixes by James P <jamespo@gmail.com> / https://github.com/jamespo/options_per_feed
+ * @version: 1.4.2
  * @since: 2017-09-28
  * @copyright: GPLv3
  */
@@ -23,7 +24,7 @@ class Options_Per_Feed extends Plugin
 
 	public function about()
 	{
-		return array(1.41,	// 1.4.1
+		return array(1.42,	// 1.4.2
 			"Try to set options to only selected feeds (CURL needed)",
 			"SergeyD");
 	}
@@ -213,13 +214,16 @@ class Options_Per_Feed extends Plugin
 		$feed_data = substr($ret, $headers_length);
 
 		foreach ($headers as $header) {
-			list ($key, $value) = explode(": ", $header);
+			$header_parts = explode(": ", $header, 2);
 
-			if (strtolower($key) == "last-modified") {
-				$fetch_last_modified = $value;
+			if (count($header_parts) == 2) {
+				list ($key, $value) = $header_parts;
+
+				if (strtolower($key) == "last-modified") {
+					$fetch_last_modified = $value;
+				}
 			}
 		}
-
 		$http_code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
 		$fetch_last_content_type = curl_getinfo($ch, CURLINFO_CONTENT_TYPE);
 

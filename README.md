@@ -1,5 +1,7 @@
 # options_per_feed
 
+Minor bugfixes to https://github.com/sergey-dryabzhinsky/options_per_feed
+
 Tiny-Tiny-RSS plugin to setup feed fetch options:
 
 - proxy settings per feed
@@ -8,7 +10,7 @@ Tiny-Tiny-RSS plugin to setup feed fetch options:
 
 This plugin uses php-curl extension. Install it and restart your apache/php-fpm instance.
 
-To install it - put files into `options_per_feed` directory inside `plugins` of TTRSS installation.
+To install it - put files into `options_per_feed` directory inside `plugins.local` of TTRSS installation.
 
 ## Used config options
 
